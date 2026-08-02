@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Portfolio</title>
+<meta name="description" content="Portfolio of Your Name — Computer Science student, developer, builder.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Background ambience (fixed, behind everything) -->
+<div class="bg-ambience" aria-hidden="true">
+  <div class="orb orb-blue"></div>
+  <div class="orb orb-green"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#home" class="nav-brand">
+      <span class="nav-brand-bracket">&lt;</span>YN<span class="nav-brand-bracket">/&gt;</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link" data-section="home">~/home</a>
+      <a href="#about" class="nav-link" data-section="about">~/about</a>
+      <a href="#projects" class="nav-link" data-section="projects">~/projects</a>
+      <a href="#skills" class="nav-link" data-section="skills">~/skills</a>
+      <a href="#achievements" class="nav-link" data-section="achievements">~/achievements</a>
+      <a href="#contact" class="nav-link" data-section="contact">~/contact</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow"><span class="dot"></span>portfolio.init() // status: <span class="accent-green">online</span></p>
+
+      <h1 class="hero-name" id="heroName">Your Name</h1>
+
+      <p class="hero-nick">
+        <span class="prompt-symbol">&gt;</span>
+        <span id="heroNick"></span><span class="caret" aria-hidden="true"></span>
+      </p>
+
+      <div class="hero-actions">
+        <a href="assets/resume.pdf" class="btn btn-primary" download>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Resume
+        </a>
+        <a href="https://github.com/yourusername" class="btn btn-outline" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.81 1.17 3.05 0 4.37-2.68 5.34-5.22 5.62.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A11.26 11.26 0 0 0 23.25 11.75C23.25 5.48 18.27.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a href="#contact" class="btn btn-ghost">
+          Contact
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v14"/><path d="m6 12 6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">// whoami</p>
+      <h2 class="section-title reveal">About Me</h2>
+
+      <div class="about-body reveal">
+        <span class="quote-mark" aria-hidden="true">{</span>
+        <div class="about-text">
+          <p>
+            Replace this with a paragraph about yourself — where you're from, what you study
+            or want to study, and what got you into building things. Keep it personal and specific;
+            admissions readers remember concrete details, not generic statements.
+          </p>
+          <p>
+            Add a second paragraph if you like — what you're curious about right now, a project
+            that changed how you think, or what you're hoping to explore in university. One or two
+            tight paragraphs beat five vague ones.
+          </p>
+        </div>
+        <span class="quote-mark quote-mark-end" aria-hidden="true">}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" class="section">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">// selected-work</p>
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-sub reveal">A few things I've built. Click a card to see the full write-up. Swap these for your own — duplicate the <code>.project-card</code> block and add a matching page in <code>/projects</code>.</p>
+
+      <div class="projects-grid">
+
+        <!-- Project Card -->
+        <a href="projects/project-one.html" class="project-card reveal">
+          <div class="project-thumb">
+            <!-- Replace this placeholder with: <img src="assets/projects/your-image.png" alt="Project screenshot"> -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
+            <span>screenshot.png</span>
+          </div>
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-name">Project One</h3>
+              <span class="status status-active">active development</span>
+            </div>
+            <p class="project-desc">One or two sentences on what this project does and the problem it solves. Be specific about your role if it was a team project.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">PostgreSQL</span>
+            </div>
+            <span class="project-link">
+              View details
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Project Card -->
+        <a href="projects/project-two.html" class="project-card reveal">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
+            <span>screenshot.png</span>
+          </div>
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-name">Project Two</h3>
+              <span class="status status-completed">completed</span>
+            </div>
+            <p class="project-desc">Short description of the project, what it does, and why you built it. Mention any interesting technical challenge you solved.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">TensorFlow</span>
+              <span class="tech-tag">Flask</span>
+            </div>
+            <span class="project-link">
+              View details
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Project Card -->
+        <a href="projects/project-three.html" class="project-card reveal">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
+            <span>screenshot.png</span>
+          </div>
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-name">Project Three</h3>
+              <span class="status status-paused">on hold</span>
+            </div>
+            <p class="project-desc">What the project is, the stack you used, and a link to a live demo if you have one. Keep it tight and readable.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">Swift</span>
+              <span class="tech-tag">SwiftUI</span>
+              <span class="tech-tag">Firebase</span>
+            </div>
+            <span class="project-link">
+              View details
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Project Card -->
+        <a href="projects/project-four.html" class="project-card reveal">
+          <div class="project-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
+            <span>screenshot.png</span>
+          </div>
+          <div class="project-body">
+            <div class="project-head">
+              <h3 class="project-name">Project Four</h3>
+              <span class="status status-discontinued">discontinued</span>
+            </div>
+            <p class="project-desc">Even discontinued projects are worth showing — they demonstrate range and what you learned along the way.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">OpenGL</span>
+            </div>
+            <span class="project-link">
+              View details
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Duplicate the <article class="project-card reveal"> block above to add a 5th, 6th... card -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" class="section">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">// stack</p>
+      <h2 class="section-title reveal">Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            Languages
+          </h3>
+          <div class="tag-cloud">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Java</span>
+            <span class="tag">C++</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Frameworks &amp; Libraries
+          </h3>
+          <div class="tag-cloud">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Tools &amp; Platforms
+          </h3>
+          <div class="tag-cloud">
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Linux</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3 class="skill-cat-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Currently Learning
+          </h3>
+          <div class="tag-cloud">
+            <span class="tag">Rust</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Systems Design</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ACHIEVEMENTS ===================== -->
+  <section id="achievements" class="section">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">// log</p>
+      <h2 class="section-title reveal">Achievements</h2>
+
+      <ul class="achv-list">
+        <li class="achv-item reveal">
+          <span class="achv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 4h3a2 2 0 0 1-2 4h-1"/><path d="M7 4H4a2 2 0 0 0 2 4h1"/></svg>
+          </span>
+          <div class="achv-content">
+            <div class="achv-top">
+              <h3>1st Place — Regional Hackathon</h3>
+              <span class="achv-date">2025</span>
+            </div>
+            <p>Led a team of three to build a winning project in 24 hours. Replace with the real name and a one-line detail about what made it stand out.</p>
+          </div>
+        </li>
+
+        <li class="achv-item reveal">
+          <span class="achv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </span>
+          <div class="achv-content">
+            <div class="achv-top">
+              <h3>National Olympiad in Informatics — Finalist</h3>
+              <span class="achv-date">2024</span>
+            </div>
+            <p>Placed among the top competitors nationally. Add the specific rank or percentile if you have it.</p>
+          </div>
+        </li>
+
+        <li class="achv-item reveal">
+          <span class="achv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <div class="achv-content">
+            <div class="achv-top">
+              <h3>Published Research / Article</h3>
+              <span class="achv-date">2024</span>
+            </div>
+            <p>Short line on the publication, journal, or platform, and what it covered.</p>
+          </div>
+        </li>
+
+        <li class="achv-item reveal">
+          <span class="achv-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div class="achv-content">
+            <div class="achv-top">
+              <h3>Founded / Led a Student Club</h3>
+              <span class="achv-date">2023 — present</span>
+            </div>
+            <p>What the club does, how many members, and what you personally organized or built.</p>
+          </div>
+        </li>
+
+        <!-- Duplicate an <li class="achv-item reveal"> block to add more -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="section section-contact">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">// reach-out</p>
+      <h2 class="section-title reveal">Contact</h2>
+      <p class="section-sub reveal">Feel free to reach out — happy to talk about any of the projects above.</p>
+
+      <div class="contact-grid">
+        <a href="mailto:you@example.com" class="contact-card reveal">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">you@example.com</span>
+        </a>
+
+        <a href="https://github.com/yourusername" class="contact-card reveal" target="_blank" rel="noopener">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.81 1.17 3.05 0 4.37-2.68 5.34-5.22 5.62.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A11.26 11.26 0 0 0 23.25 11.75C23.25 5.48 18.27.5 12 .5Z"/></svg>
+          </span>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@yourusername</span>
+        </a>
+
+        <button class="contact-card contact-card-btn reveal" id="discordCopy" data-discord="yourhandle">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.075.035c-.211.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.075-.035A19.736 19.736 0 0 0 3.68 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.106c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.057c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+          </span>
+          <span class="contact-label">Discord</span>
+          <span class="contact-value" id="discordValue">yourhandle</span>
+          <span class="copy-hint" id="copyHint">click to copy</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Built with HTML, CSS &amp; JS — hosted on GitHub Pages.</p>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

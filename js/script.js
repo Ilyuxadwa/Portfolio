@@ -70,6 +70,45 @@
     navLinks.forEach(function (link) {
       link.classList.toggle("active", link.getAttribute("data-section") === currentId);
     });
+
+    positionNavIndicator();
+  }
+
+  /* ---------------------------------------------------------
+     Sliding nav indicator (glides between active links)
+  --------------------------------------------------------- */
+  var navIndicator = document.getElementById("navIndicator");
+  var navLinksWrap0 = document.getElementById("navLinks");
+
+  function positionNavIndicator() {
+    if (!navIndicator || !navLinksWrap0) return;
+    var active = navLinksWrap0.querySelector(".nav-link.active");
+    if (!active) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
+    var linkRect = active.getBoundingClientRect();
+    var wrapRect = navLinksWrap0.getBoundingClientRect();
+    navIndicator.style.left = (linkRect.left - wrapRect.left + 14) + "px";
+    navIndicator.style.width = Math.max(linkRect.width - 28, 0) + "px";
+    navIndicator.classList.add("is-visible");
+  }
+
+  window.addEventListener("resize", function () {
+    positionNavIndicator();
+  });
+
+  var achvList = document.querySelector(".achv-list");
+  function updateAchvFill() {
+    if (!achvList) return;
+    var rect = achvList.getBoundingClientRect();
+    var start = window.innerHeight * 0.85;
+    var end = window.innerHeight * 0.35;
+    var total = rect.height + (start - end);
+    var traveled = start - rect.top;
+    var pct = total > 0 ? traveled / total : 0;
+    pct = Math.max(0, Math.min(1, pct));
+    achvList.style.setProperty("--fill", pct.toFixed(3));
   }
 
   var ticking = false;
@@ -80,6 +119,7 @@
         updateNavbarState();
         updateScrollSpy();
         toggleBackToTop();
+        updateAchvFill();
         ticking = false;
       });
       ticking = true;
@@ -198,6 +238,107 @@
   }
 
   /* ---------------------------------------------------------
+     Cursor-follow ambient glow
+  --------------------------------------------------------- */
+  var cursorGlow = document.getElementById("cursorGlow");
+  var pointerFine = window.matchMedia("(pointer: fine)").matches;
+
+  if (cursorGlow && !reduceMotion && pointerFine) {
+    var glowTargetX = window.innerWidth / 2;
+    var glowTargetY = window.innerHeight / 3;
+    var glowX = glowTargetX;
+    var glowY = glowTargetY;
+    var glowStarted = false;
+
+    window.addEventListener(
+      "mousemove",
+      function (e) {
+        glowTargetX = e.clientX;
+        glowTargetY = e.clientY;
+        if (!glowStarted) {
+          glowStarted = true;
+          cursorGlow.classList.add("is-active");
+        }
+      },
+      { passive: true }
+    );
+
+    (function animateGlow() {
+      glowX += (glowTargetX - glowX) * 0.08;
+      glowY += (glowTargetY - glowY) * 0.08;
+      cursorGlow.style.transform = "translate3d(" + glowX + "px," + glowY + "px,0)";
+      window.requestAnimationFrame(animateGlow);
+    })();
+  }
+
+  /* ---------------------------------------------------------
+     Magnetic buttons (subtle cursor-following pull)
+  --------------------------------------------------------- */
+  if (!reduceMotion && pointerFine) {
+    document.querySelectorAll(".btn").forEach(function (btn) {
+      var strength = 0.2;
+
+      btn.addEventListener("mousemove", function (e) {
+        var rect = btn.getBoundingClientRect();
+        var relX = e.clientX - rect.left - rect.width / 2;
+        var relY = e.clientY - rect.top - rect.height / 2;
+        btn.classList.add("is-magnetic");
+        btn.style.transform = "translate(" + relX * strength + "px, " + (relY * strength - 2) + "px)";
+      });
+
+      btn.addEventListener("mouseleave", function () {
+        btn.classList.remove("is-magnetic");
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Page transition — smooth fade between pages
+  --------------------------------------------------------- */
+  var pageTransition = document.getElementById("pageTransition");
+
+  function revealPage() {
+    if (!pageTransition) return;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        pageTransition.classList.add("is-hidden");
+      });
+    });
+  }
+
+  function isInternalPageLink(link) {
+    if (!link || !link.href) return false;
+    if (link.target && link.target !== "_self") return false;
+    if (link.hasAttribute("download")) return false;
+    var url;
+    try {
+      url = new URL(link.href, window.location.href);
+    } catch (err) {
+      return false;
+    }
+    if (url.origin !== window.location.origin) return false;
+    if (url.pathname === window.location.pathname) return false; // same-page anchor, let it scroll
+    if (!/\.html$/i.test(url.pathname)) return false;
+    return true;
+  }
+
+  if (pageTransition && !reduceMotion) {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest("a");
+      if (!isInternalPageLink(link)) return;
+
+      e.preventDefault();
+      var destination = link.href;
+      pageTransition.classList.remove("is-hidden");
+      setTimeout(function () {
+        window.location.href = destination;
+      }, 380);
+    });
+  }
+
+  /* ---------------------------------------------------------
      Back to top button
   --------------------------------------------------------- */
   var backToTop = document.getElementById("backToTop");
@@ -220,5 +361,7 @@
     updateNavbarState();
     updateScrollSpy();
     toggleBackToTop();
+    updateAchvFill();
+    revealPage();
   });
 })();

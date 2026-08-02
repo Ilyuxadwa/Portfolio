@@ -12,8 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.page-transition{display:none !important;}</style></noscript>
 </head>
 <body>
+<div class="page-transition" id="pageTransition"></div>
 
 <!-- Scroll progress bar -->
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -22,6 +24,7 @@
 <div class="bg-ambience" aria-hidden="true">
   <div class="orb orb-blue"></div>
   <div class="orb orb-green"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
   <div class="bg-grid"></div>
 </div>
 
@@ -33,6 +36,7 @@
     </a>
 
     <nav class="nav-links" id="navLinks">
+      <span class="nav-indicator" id="navIndicator"></span>
       <a href="#home" class="nav-link" data-section="home">~/home</a>
       <a href="#about" class="nav-link" data-section="about">~/about</a>
       <a href="#projects" class="nav-link" data-section="projects">~/projects</a>

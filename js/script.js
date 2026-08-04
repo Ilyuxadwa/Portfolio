@@ -32,6 +32,116 @@
   }
 
   /* ---------------------------------------------------------
+     Boot terminal — plays once per browser session on index.html,
+     then hands off to the normal hero entrance animation.
+  --------------------------------------------------------- */
+  var bootScreen = document.getElementById("bootScreen");
+
+  function finishBoot(instant) {
+    document.body.classList.add("boot-done");
+    document.documentElement.classList.remove("boot-locking");
+    if (bootScreen) {
+      if (instant) {
+        bootScreen.style.display = "none";
+      } else {
+        bootScreen.classList.add("is-hidden");
+        setTimeout(function () {
+          bootScreen.style.display = "none";
+        }, 650);
+      }
+    }
+    typeNickname();
+    try {
+      sessionStorage.setItem("bootDone", "1");
+    } catch (e) {}
+  }
+
+  function runBootSequence() {
+    var bootBody = document.getElementById("bootBody");
+    var skipBtn = document.getElementById("bootSkip");
+    if (!bootBody) {
+      finishBoot(true);
+      return;
+    }
+
+    document.documentElement.classList.add("boot-locking");
+
+    var lines = [
+      { text: "visitor@portfolio:~$ login", type: "cmd" },
+      { text: "username: yourusername", type: "out" },
+      { text: "password: ********", type: "out" },
+      { text: "access granted \u2713", type: "ok" },
+      { text: "", type: "blank" },
+      { text: "visitor@portfolio:~$ ./init.sh", type: "cmd" },
+      { text: "[OK] mounting /home", type: "out" },
+      { text: "[OK] mounting /about", type: "out" },
+      { text: "[OK] mounting /projects", type: "out" },
+      { text: "[OK] mounting /skills", type: "out" },
+      { text: "[OK] mounting /achievements", type: "out" },
+      { text: "[OK] mounting /contact", type: "out" },
+      { text: "", type: "blank" },
+      { text: "visitor@portfolio:~$ portfolio.init()", type: "cmd final" }
+    ];
+
+    var lineIndex = 0;
+    var skipped = false;
+
+    function typeLine() {
+      if (skipped) return;
+
+      if (lineIndex >= lines.length) {
+        setTimeout(function () {
+          if (!skipped) finishBoot(false);
+        }, 500);
+        return;
+      }
+
+      var lineData = lines[lineIndex];
+      var lineEl = document.createElement("div");
+      lineEl.className = "boot-line boot-line-" + lineData.type.split(" ")[0];
+      if (lineData.type.indexOf("final") !== -1) lineEl.classList.add("boot-line-final");
+      bootBody.appendChild(lineEl);
+      bootBody.scrollTop = bootBody.scrollHeight;
+
+      if (lineData.type === "blank") {
+        lineIndex++;
+        setTimeout(typeLine, 90);
+        return;
+      }
+
+      var charIndex = 0;
+      var speed = lineData.type.indexOf("cmd") !== -1 ? 30 : 9;
+
+      function typeChar() {
+        if (skipped) return;
+        lineEl.textContent = lineData.text.slice(0, charIndex);
+        charIndex++;
+        bootBody.scrollTop = bootBody.scrollHeight;
+        if (charIndex <= lineData.text.length) {
+          setTimeout(typeChar, speed);
+        } else {
+          lineIndex++;
+          setTimeout(typeLine, lineData.type.indexOf("cmd") !== -1 ? 240 : 60);
+        }
+      }
+      typeChar();
+    }
+
+    typeLine();
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", function () {
+        skipped = true;
+        finishBoot(false);
+      });
+    }
+  }
+
+  function initBoot() {
+    runBootSequence();
+  }
+
+  /* ---------------------------------------------------------
      Scroll progress bar
   --------------------------------------------------------- */
   var progressBar = document.getElementById("scrollProgress");
@@ -336,6 +446,41 @@
   document.querySelectorAll(".skill-cat-title").forEach(wrapLetters);
 
   /* ---------------------------------------------------------
+     Project screenshot gallery — click a thumbnail to swap the
+     main image (or placeholder), with a quick fade.
+  --------------------------------------------------------- */
+  document.querySelectorAll(".project-gallery").forEach(function (gallery) {
+    var mainEl = gallery.querySelector(".gallery-main");
+    var thumbs = gallery.querySelectorAll(".gallery-thumb");
+    if (!mainEl || !thumbs.length) return;
+
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener("click", function () {
+        if (thumb.classList.contains("is-active")) return;
+
+        thumbs.forEach(function (t) { t.classList.remove("is-active"); });
+        thumb.classList.add("is-active");
+
+        var src = thumb.getAttribute("data-src");
+        var label = thumb.getAttribute("data-label") || "";
+
+        mainEl.classList.add("is-changing");
+        setTimeout(function () {
+          if (src) {
+            mainEl.innerHTML = '<img src="' + src + '" alt="' + label.replace(/"/g, "&quot;") + '">';
+          } else {
+            mainEl.innerHTML =
+              '<div class="gallery-placeholder">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>' +
+              "<span>" + label + "</span></div>";
+          }
+          mainEl.classList.remove("is-changing");
+        }, 200);
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------
      Discord — click to copy
   --------------------------------------------------------- */
   var discordBtn = document.getElementById("discordCopy");
@@ -470,12 +615,12 @@
      Init
   --------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", function () {
-    typeNickname();
     updateProgress();
     updateNavbarState();
     updateScrollSpy();
     toggleBackToTop();
     updateAchvFill();
     revealPage();
+    initBoot();
   });
 })();

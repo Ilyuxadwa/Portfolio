@@ -12,10 +12,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>.page-transition{display:none !important;}</style></noscript>
+<noscript><style>
+  .page-transition, .boot-screen { display: none !important; }
+  .hero-eyebrow, .hero-name, .hero-nick, .hero-roles, .hero-stats, .hero-actions {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+</style></noscript>
 </head>
 <body>
 <div class="page-transition" id="pageTransition"></div>
+
+<!-- Boot terminal intro (index.html only) -->
+<div class="boot-screen" id="bootScreen">
+  <div class="boot-window">
+    <div class="boot-titlebar">
+      <span class="boot-dot boot-dot-red"></span>
+      <span class="boot-dot boot-dot-yellow"></span>
+      <span class="boot-dot boot-dot-green"></span>
+      <span class="boot-titlebar-label">guest@portfolio: ~</span>
+    </div>
+    <div class="boot-body" id="bootBody"></div>
+  </div>
+  <button class="boot-skip" id="bootSkip" type="button">Skip intro →</button>
+</div>
 
 <!-- Scroll progress bar -->
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -65,6 +85,31 @@
         <span id="heroNick"></span><span class="caret" aria-hidden="true"></span>
       </p>
 
+      <div class="hero-roles">
+        <span class="hero-role">Developer</span>
+        <span class="hero-role-sep">·</span>
+        <span class="hero-role">Open-Source Contributor</span>
+        <span class="hero-role-sep">·</span>
+        <span class="hero-role">Team Leader</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">10+</span>
+          <span class="hero-stat-label">Projects</span>
+        </div>
+        <span class="hero-stat-divider"></span>
+        <div class="hero-stat">
+          <span class="hero-stat-num">6+</span>
+          <span class="hero-stat-label">Years Programming</span>
+        </div>
+        <span class="hero-stat-divider"></span>
+        <div class="hero-stat">
+          <span class="hero-stat-num">2500+</span>
+          <span class="hero-stat-label">Downloads</span>
+        </div>
+      </div>
+
       <div class="hero-actions">
         <a href="assets/resume.pdf" class="btn btn-primary" download>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -108,6 +153,33 @@
         </div>
         <span class="quote-mark quote-mark-end" aria-hidden="true">}</span>
       </div>
+
+      <div class="about-timeline reveal">
+        <ul class="timeline-list">
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <span class="timeline-year">2026</span>
+              <p>Joined the team at <strong>Team Name</strong> as a [role].</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <span class="timeline-year">2025</span>
+              <p>Created <strong>Project X</strong> — a short line on what it does.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-content">
+              <span class="timeline-year">2024</span>
+              <p>Started learning to code, first line of Python / JavaScript / whatever fits.</p>
+            </div>
+          </li>
+          <!-- Duplicate an <li class="timeline-item"> block to add more entries -->
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -132,6 +204,7 @@
               <h3 class="project-name">Project One</h3>
               <span class="status status-active">active development</span>
             </div>
+            <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started Apr 26, 2026</p>
             <p class="project-desc">One or two sentences on what this project does and the problem it solves. Be specific about your role if it was a team project.</p>
             <div class="tech-stack">
               <span class="tech-tag">React</span>
@@ -156,6 +229,7 @@
               <h3 class="project-name">Project Two</h3>
               <span class="status status-completed">completed</span>
             </div>
+            <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started Nov 3, 2025 · Completed Feb 14, 2026</p>
             <p class="project-desc">Short description of the project, what it does, and why you built it. Mention any interesting technical challenge you solved.</p>
             <div class="tech-stack">
               <span class="tech-tag">Python</span>
@@ -180,6 +254,7 @@
               <h3 class="project-name">Project Three</h3>
               <span class="status status-paused">on hold</span>
             </div>
+            <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started Jun 18, 2025</p>
             <p class="project-desc">What the project is, the stack you used, and a link to a live demo if you have one. Keep it tight and readable.</p>
             <div class="tech-stack">
               <span class="tech-tag">Swift</span>
@@ -204,6 +279,7 @@
               <h3 class="project-name">Project Four</h3>
               <span class="status status-discontinued">discontinued</span>
             </div>
+            <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started Jan 9, 2024 · Discontinued Aug 2024</p>
             <p class="project-desc">Even discontinued projects are worth showing — they demonstrate range and what you learned along the way.</p>
             <div class="tech-stack">
               <span class="tech-tag">C++</span>

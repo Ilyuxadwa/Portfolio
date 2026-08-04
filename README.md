@@ -41,13 +41,16 @@ The GitHub link lives on the detail page instead.
    3. Update the `prev`/`next` links at the bottom of each detail page so the chain stays
       connected (each page links to the one before and after it).
 
-   To use a real screenshot instead of the placeholder icon, replace the
-   `<svg>...</svg><span>screenshot.png</span>` block — inside `.project-thumb` on the home
-   page card, and inside `.project-shot` on the detail page — with:
+   To use real screenshots instead of the placeholder icon, on the detail page find its
+   `.project-gallery` block and set `data-src="../assets/projects/your-image.png"` (and a
+   `data-label` for alt text) on each `<button class="gallery-thumb">` — the gallery JS
+   swaps the main image automatically when a thumbnail is clicked. Add or remove thumb
+   buttons to change how many screenshots a project has. For the small card preview on the
+   home page, replace the `<svg>...</svg><span>screenshot.png</span>` block inside
+   `.project-thumb` with:
    ```html
    <img src="assets/projects/your-image.png" alt="Project name screenshot" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
    ```
-   (use `../assets/projects/...` from inside `/projects`).
 
    Status classes available: `status-active`, `status-completed`, `status-paused`,
    `status-discontinued` — used for the small pill on both the card and the detail page.
@@ -55,6 +58,22 @@ The GitHub link lives on the detail page instead.
 7. **Achievements** — each entry is an `<li class="achv-item reveal">` inside `#achievements`.
 8. **Contact** — the Discord card copies the handle to the clipboard on click; set it via
    the `data-discord="yourhandle"` attribute on `#discordCopy`.
+9. **Boot intro terminal** — plays once per browser session before the homepage appears
+   (see `#bootScreen` in `index.html`, edit the `lines` array inside `runBootSequence()`
+   in `js/script.js` to change the text). There's a "Skip intro" button, and it won't
+   replay if you navigate away and back within the same tab session. Delete the whole
+   `#bootScreen` block from `index.html` (and the matching CSS/JS) if you'd rather not
+   have it.
+10. **Hero specialization + stats** — the roles line (`.hero-roles`) and the three stat
+    counters (`.hero-stats`) sit right under the nickname on the home page; edit the text
+    directly.
+11. **About timeline** — `.about-timeline` under the About paragraphs; each entry is an
+    `<li class="timeline-item">` with a year and a line of text. Duplicate to add more.
+12. **Project dates** — each card and detail page has a `.project-meta` line (e.g.
+    "Started Apr 26, 2026"); edit the text directly, no fixed format required.
+13. **Roadmap** — each detail page has a `.roadmap-list` near the bottom of the write-up.
+    Each `<li class="roadmap-item ...">` takes a status class: `is-done` (filled green
+    dot), `is-active` (pulsing blue dot), or `is-planned` (empty dot).
 
 ## Colors
 
@@ -81,7 +100,8 @@ updates with it.
 
 ## Notes
 
-- Respects `prefers-reduced-motion` — animations are disabled automatically for users
-  who have that OS setting on.
+- Animations play for everyone by default. If you'd rather honor visitors' OS-level
+  "reduce motion" accessibility setting, set `RESPECT_REDUCED_MOTION = true` at the top
+  of `js/script.js`.
 - No dependencies, no build tools, no frameworks — just open `index.html` in a browser
   to preview locally, or run `python3 -m http.server` in this folder.

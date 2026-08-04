@@ -1,7 +1,13 @@
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Set to true if you'd rather honor visitors' OS-level "reduce motion"
+  // accessibility setting (some people have it on for motion sensitivity).
+  // false = animations always play, for everyone.
+  var RESPECT_REDUCED_MOTION = false;
+
+  var reduceMotion = RESPECT_REDUCED_MOTION && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pointerFine = window.matchMedia("(pointer: fine)").matches;
 
   /* ---------------------------------------------------------
      Hero: nickname typewriter
@@ -189,19 +195,145 @@
   }
 
   /* ---------------------------------------------------------
-     Project card spotlight glow (follows cursor)
+     3D tilt — cards ease toward the cursor every frame (rAF-driven,
+     not CSS-transitioned) so motion stays smooth no matter how
+     often mousemove actually fires.
   --------------------------------------------------------- */
-  if (!reduceMotion) {
+  function initTilt(el, opts) {
+    opts = opts || {};
+    var maxTilt = opts.maxTilt !== undefined ? opts.maxTilt : 12; // degrees
+    var lift = opts.lift !== undefined ? opts.lift : 14; // px
+    var scaleAmt = opts.scale !== undefined ? opts.scale : 1.025;
+    var perspective = opts.perspective || 1000;
+    var spotlight = !!opts.spotlight;
+    var ease = opts.ease !== undefined ? opts.ease : 0.14; // lerp factor per frame
+
+    var state = {
+      tRX: 0, cRX: 0,
+      tRY: 0, cRY: 0,
+      tY: 0, cY: 0,
+      tScale: 1, cScale: 1,
+      tMX: 50, cMX: 50,
+      tMY: 50, cMY: 50
+    };
+    var running = false;
+
+    function tick() {
+      state.cRX += (state.tRX - state.cRX) * ease;
+      state.cRY += (state.tRY - state.cRY) * ease;
+      state.cY += (state.tY - state.cY) * ease;
+      state.cScale += (state.tScale - state.cScale) * ease;
+
+      el.style.transform =
+        "perspective(" + perspective + "px) " +
+        "rotateX(" + state.cRX.toFixed(2) + "deg) " +
+        "rotateY(" + state.cRY.toFixed(2) + "deg) " +
+        "translateY(" + state.cY.toFixed(2) + "px) " +
+        "scale(" + state.cScale.toFixed(4) + ")";
+
+      if (spotlight) {
+        state.cMX += (state.tMX - state.cMX) * ease;
+        state.cMY += (state.tMY - state.cMY) * ease;
+        el.style.setProperty("--mx", state.cMX.toFixed(1) + "%");
+        el.style.setProperty("--my", state.cMY.toFixed(1) + "%");
+      }
+
+      // Keep easing toward rest for a few frames after leaving so the
+      // spring-back is buttery, then stop the loop to save cycles.
+      var settled =
+        Math.abs(state.tRX - state.cRX) < 0.01 &&
+        Math.abs(state.tRY - state.cRY) < 0.01 &&
+        Math.abs(state.tY - state.cY) < 0.01 &&
+        Math.abs(state.tScale - state.cScale) < 0.0005;
+
+      if (!settled) {
+        window.requestAnimationFrame(tick);
+      } else {
+        running = false;
+      }
+    }
+
+    function ensureRunning() {
+      if (!running) {
+        running = true;
+        window.requestAnimationFrame(tick);
+      }
+    }
+
+    el.addEventListener("mousemove", function (e) {
+      var rect = el.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width;
+      var py = (e.clientY - rect.top) / rect.height;
+
+      state.tRY = (px - 0.5) * maxTilt * 2;
+      state.tRX = (0.5 - py) * maxTilt * 2;
+      state.tY = -lift;
+      state.tScale = scaleAmt;
+      state.tMX = px * 100;
+      state.tMY = py * 100;
+
+      el.classList.add("is-tilting");
+      ensureRunning();
+    });
+
+    el.addEventListener("mouseleave", function () {
+      state.tRX = 0;
+      state.tRY = 0;
+      state.tY = 0;
+      state.tScale = 1;
+      el.classList.remove("is-tilting");
+      ensureRunning();
+    });
+  }
+
+  if (!reduceMotion && pointerFine) {
     document.querySelectorAll(".project-card").forEach(function (card) {
+      initTilt(card, { maxTilt: 14, lift: 18, scale: 1.045, perspective: 1000, spotlight: true });
+    });
+    document.querySelectorAll(".skill-category").forEach(function (card) {
+      initTilt(card, { maxTilt: 10, lift: 12, scale: 1.025, perspective: 1000, spotlight: true });
+    });
+    document.querySelectorAll(".achv-content").forEach(function (card) {
+      initTilt(card, { maxTilt: 8, lift: 10, scale: 1.02, perspective: 1000, spotlight: true });
+    });
+
+    // Contact cards intentionally skip full 3D tilt — just the cursor
+    // spotlight glow, with a plain smooth elevate handled in CSS.
+    document.querySelectorAll(".contact-card").forEach(function (card) {
       card.addEventListener("mousemove", function (e) {
         var rect = card.getBoundingClientRect();
-        var x = ((e.clientX - rect.left) / rect.width) * 100;
-        var y = ((e.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty("--mx", x + "%");
-        card.style.setProperty("--my", y + "%");
+        var px = ((e.clientX - rect.left) / rect.width) * 100;
+        var py = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", px + "%");
+        card.style.setProperty("--my", py + "%");
       });
     });
   }
+
+  /* ---------------------------------------------------------
+     Wrap category title text in per-letter spans for a
+     staggered "wave" hover effect (icons/svg left untouched).
+  --------------------------------------------------------- */
+  function wrapLetters(el) {
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3 && node.textContent.trim().length) {
+        var text = node.textContent.trim();
+        var wrap = document.createElement("span");
+        wrap.className = "letters";
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          var span = document.createElement("span");
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          span.style.transitionDelay = (i * 0.022) + "s";
+          wrap.appendChild(span);
+        }
+        el.replaceChild(wrap, node);
+      }
+    });
+  }
+
+  document.querySelectorAll(".skill-cat-title").forEach(wrapLetters);
 
   /* ---------------------------------------------------------
      Discord — click to copy
@@ -241,7 +373,6 @@
      Cursor-follow ambient glow
   --------------------------------------------------------- */
   var cursorGlow = document.getElementById("cursorGlow");
-  var pointerFine = window.matchMedia("(pointer: fine)").matches;
 
   if (cursorGlow && !reduceMotion && pointerFine) {
     var glowTargetX = window.innerWidth / 2;
@@ -264,34 +395,17 @@
     );
 
     (function animateGlow() {
-      glowX += (glowTargetX - glowX) * 0.08;
-      glowY += (glowTargetY - glowY) * 0.08;
+      glowX += (glowTargetX - glowX) * 0.14;
+      glowY += (glowTargetY - glowY) * 0.14;
       cursorGlow.style.transform = "translate3d(" + glowX + "px," + glowY + "px,0)";
       window.requestAnimationFrame(animateGlow);
     })();
   }
 
   /* ---------------------------------------------------------
-     Magnetic buttons (subtle cursor-following pull)
+     Buttons — smooth elevate only (handled entirely in CSS via
+     .btn:hover). No cursor-tracking here by design.
   --------------------------------------------------------- */
-  if (!reduceMotion && pointerFine) {
-    document.querySelectorAll(".btn").forEach(function (btn) {
-      var strength = 0.2;
-
-      btn.addEventListener("mousemove", function (e) {
-        var rect = btn.getBoundingClientRect();
-        var relX = e.clientX - rect.left - rect.width / 2;
-        var relY = e.clientY - rect.top - rect.height / 2;
-        btn.classList.add("is-magnetic");
-        btn.style.transform = "translate(" + relX * strength + "px, " + (relY * strength - 2) + "px)";
-      });
-
-      btn.addEventListener("mouseleave", function () {
-        btn.classList.remove("is-magnetic");
-        btn.style.transform = "";
-      });
-    });
-  }
 
   /* ---------------------------------------------------------
      Page transition — smooth fade between pages

@@ -168,7 +168,8 @@ body:not(.boot-done) .hero-name,
 body:not(.boot-done) .hero-nick,
 body:not(.boot-done) .hero-roles,
 body:not(.boot-done) .hero-stats,
-body:not(.boot-done) .hero-actions {
+body:not(.boot-done) .hero-actions,
+body:not(.boot-done) .hero-status {
   opacity: 0;
   animation-play-state: paused;
 }
@@ -519,6 +520,18 @@ body:not(.boot-done) .hero-actions {
   animation: fadeUp 0.8s var(--ease) 0.95s forwards;
 }
 
+.hero-status {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 1.1s forwards;
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -726,6 +739,82 @@ body:not(.boot-done) .hero-actions {
 .timeline-content strong { color: var(--text); font-weight: 600; }
 
 /* ============================================================
+   EXPERIENCE
+   ============================================================ */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+/* Cards are ordered most-recent-first in the HTML (chronological = "logical");
+   this alternating offset is purely visual so the grid doesn't look too rigid. */
+.experience-grid .experience-card:nth-child(even) {
+  margin-top: 26px;
+}
+@media (max-width: 760px) {
+  .experience-grid .experience-card:nth-child(even) { margin-top: 0; }
+}
+
+.experience-card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  transition: border-color 0.3s ease, box-shadow 0.4s var(--ease);
+  will-change: transform;
+}
+.experience-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 45px -22px rgba(0,0,0,0.55);
+}
+
+.experience-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  transform-style: preserve-3d;
+}
+
+.experience-role {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  transition: transform 0.6s var(--spring), color 0.3s ease;
+}
+.experience-card.is-tilting .experience-role { transform: translateZ(34px); }
+.experience-card:hover .experience-role { color: var(--green); }
+
+.experience-dates {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.experience-org {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.experience-desc {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
    PROJECTS
    ============================================================ */
 .projects-grid {
@@ -754,7 +843,8 @@ body:not(.boot-done) .hero-actions {
 .project-card::before,
 .skill-category::before,
 .contact-card::before,
-.achv-content::before {
+.achv-content::before,
+.experience-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -772,7 +862,8 @@ body:not(.boot-done) .hero-actions {
 .project-card:hover::before,
 .skill-category:hover::before,
 .contact-card:hover::before,
-.achv-content:hover::before {
+.achv-content:hover::before,
+.experience-card:hover::before {
   opacity: 1;
 }
 
@@ -1429,9 +1520,18 @@ body:not(.boot-done) .hero-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   color: var(--text-faint);
   font-size: 0.82rem;
 }
+.site-footer p { line-height: 1.7; }
+
+.footer-link {
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.footer-link:hover { color: var(--green); border-color: var(--green); }
 
 .back-to-top {
   width: 38px; height: 38px;
@@ -1488,4 +1588,5 @@ body:not(.boot-done) .hero-actions {
   .hero-actions { flex-direction: column; width: 100%; }
   .btn { width: 100%; justify-content: center; }
   .projects-grid { grid-template-columns: 1fr; }
+  .site-footer { flex-wrap: wrap; }
 }

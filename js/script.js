@@ -138,7 +138,9 @@
   }
 
   function initBoot() {
-    runBootSequence();
+    if (!reduceMotion) {
+      runBootSequence();
+    }
   }
 
   /* ---------------------------------------------------------
@@ -402,6 +404,9 @@
     });
     document.querySelectorAll(".skill-category").forEach(function (card) {
       initTilt(card, { maxTilt: 10, lift: 12, scale: 1.025, perspective: 1000, spotlight: true });
+    });
+    document.querySelectorAll(".experience-card").forEach(function (card) {
+      initTilt(card, { maxTilt: 9, lift: 11, scale: 1.02, perspective: 1000, spotlight: true });
     });
     document.querySelectorAll(".achv-content").forEach(function (card) {
       initTilt(card, { maxTilt: 8, lift: 10, scale: 1.02, perspective: 1000, spotlight: true });

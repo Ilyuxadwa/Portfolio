@@ -11,14 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../css/style.css">
+<noscript><style>.page-transition{display:none !important;}</style></noscript>
 </head>
 <body>
+<div class="page-transition" id="pageTransition"></div>
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <div class="bg-ambience" aria-hidden="true">
   <div class="orb orb-blue"></div>
   <div class="orb orb-green"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
   <div class="bg-grid"></div>
 </div>
 
@@ -29,8 +32,10 @@
       <span class="nav-brand-bracket">&lt;</span>YN<span class="nav-brand-bracket">/&gt;</span>
     </a>
     <nav class="nav-links" id="navLinks">
+      <span class="nav-indicator" id="navIndicator"></span>
       <a href="../index.html#home" class="nav-link">~/home</a>
       <a href="../index.html#about" class="nav-link">~/about</a>
+      <a href="../index.html#experience" class="nav-link">~/experience</a>
       <a href="../index.html#projects" class="nav-link">~/projects</a>
       <a href="../index.html#skills" class="nav-link">~/skills</a>
       <a href="../index.html#achievements" class="nav-link">~/achievements</a>
@@ -60,6 +65,8 @@
 
       <p class="project-hero-tagline">One or two sentences summarizing what the project does and who it's for.</p>
 
+      <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started [Month Day, Year]</p>
+
       <div class="tech-stack">
         <span class="tech-tag">Tech</span>
         <span class="tech-tag">Stack</span>
@@ -82,10 +89,27 @@
   <section class="section project-content" style="padding-top: 0;">
     <div class="section-inner narrow">
 
-      <div class="project-shot">
-        <!-- Replace with: <img src="../assets/projects/your-image.png" alt="Project Name screenshot" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"> -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
-        <span>screenshot.png</span>
+      <div class="project-gallery">
+        <div class="gallery-main">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>
+            <span>screenshot-1.png</span>
+          </div>
+        </div>
+        <div class="gallery-thumbs">
+          <button class="gallery-thumb is-active" type="button" data-label="screenshot-1.png" data-src="">
+            <span>1</span>
+          </button>
+          <button class="gallery-thumb" type="button" data-label="screenshot-2.png" data-src="">
+            <span>2</span>
+          </button>
+          <button class="gallery-thumb" type="button" data-label="screenshot-3.png" data-src="">
+            <span>3</span>
+          </button>
+        </div>
+        <!-- To use real screenshots: set data-src="../assets/projects/project-slug-1.png" (etc.)
+             on each thumb button below, and it'll swap the main image automatically.
+             Add or remove <button class="gallery-thumb"> blocks to change the count. -->
       </div>
 
       <h2>Overview</h2>
@@ -100,6 +124,33 @@
 
       <h2>Challenges &amp; What I Learned</h2>
       <p>A short paragraph on a real problem you ran into and how you solved it — this is usually the most interesting part for an admissions reader.</p>
+
+
+      <h2>Roadmap</h2>
+      <ul class="roadmap-list">
+        <li class="roadmap-item is-done">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>Core feature set</h4>
+            <p>What shipped first — the essential functionality.</p>
+          </div>
+        </li>
+        <li class="roadmap-item is-active">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>What's being built next</h4>
+            <p>Currently in progress — a short line on it.</p>
+          </div>
+        </li>
+        <li class="roadmap-item is-planned">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>Future idea</h4>
+            <p>Planned but not started yet.</p>
+          </div>
+        </li>
+        <!-- Duplicate an <li class="roadmap-item ..."> to add more; use is-done / is-active / is-planned -->
+      </ul>
 
     </div>
   </section>
@@ -120,7 +171,11 @@
 </main>
 
 <footer class="site-footer">
-  <p>Built with HTML, CSS &amp; JS — hosted on GitHub Pages.</p>
+  <p>
+    Built with HTML, CSS &amp; JS — hosted on GitHub Pages.<br>
+    Distributed under the <a href="../LICENSE" class="footer-link">MIT License</a>.
+    By <a href="https://github.com/yourusername" class="footer-link" target="_blank" rel="noopener">@Ilyuxadwa</a>.
+  </p>
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
   </button>

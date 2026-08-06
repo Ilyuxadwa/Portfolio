@@ -15,7 +15,7 @@
   function typeNickname() {
     var el = document.getElementById("heroNick");
     if (!el) return;
-    var text = "@yournickname"; // <-- change this to your nickname
+    var text = "@Ilyuxadwa";
     if (reduceMotion) {
       el.textContent = text;
       return;
@@ -68,7 +68,7 @@
 
     var lines = [
       { text: "visitor@portfolio:~$ login", type: "cmd" },
-      { text: "username: yourusername", type: "out" },
+      { text: "username: admin", type: "out" },
       { text: "password: ********", type: "out" },
       { text: "access granted \u2713", type: "ok" },
       { text: "", type: "blank" },

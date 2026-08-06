@@ -168,7 +168,8 @@ body:not(.boot-done) .hero-name,
 body:not(.boot-done) .hero-nick,
 body:not(.boot-done) .hero-roles,
 body:not(.boot-done) .hero-stats,
-body:not(.boot-done) .hero-actions {
+body:not(.boot-done) .hero-actions,
+body:not(.boot-done) .hero-status {
   opacity: 0;
   animation-play-state: paused;
 }
@@ -517,6 +518,18 @@ body:not(.boot-done) .hero-actions {
   justify-content: center;
   opacity: 0;
   animation: fadeUp 0.8s var(--ease) 0.95s forwards;
+}
+
+.hero-status {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease) 1.1s forwards;
 }
 
 @keyframes fadeUp {

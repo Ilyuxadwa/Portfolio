@@ -459,28 +459,58 @@
     var thumbs = gallery.querySelectorAll(".gallery-thumb");
     if (!mainEl || !thumbs.length) return;
 
+    function renderThumb(thumb, animate) {
+      var src = thumb.getAttribute("data-src");
+      var label = thumb.getAttribute("data-label") || "";
+      var type = thumb.getAttribute("data-type") || "image"; // "image" or "video"
+      var poster = thumb.getAttribute("data-poster") || "";
+      var autoplay = thumb.getAttribute("data-autoplay") === "true";
+      var safeLabel = label.replace(/"/g, "&quot;");
+
+      function apply() {
+        // Swapping innerHTML removes any previous <video> from the DOM,
+        // which stops its playback automatically — no manual cleanup needed.
+        if (src && type === "video") {
+          var posterAttr = poster ? ' poster="' + poster + '"' : "";
+          var autoplayAttrs = autoplay ? " autoplay muted loop" : " controls";
+          mainEl.innerHTML =
+            '<video src="' + src + '"' + posterAttr + autoplayAttrs +
+            ' playsinline preload="metadata">' +
+            "Your browser doesn't support embedded video. " +
+            '<a href="' + src + '">Download the video</a> instead.' +
+            "</video>";
+        } else if (src) {
+          mainEl.innerHTML = '<img src="' + src + '" alt="' + safeLabel + '">';
+        } else {
+          mainEl.innerHTML =
+            '<div class="gallery-placeholder">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>' +
+            "<span>" + label + "</span></div>";
+        }
+        mainEl.classList.remove("is-changing");
+      }
+
+      if (animate) {
+        mainEl.classList.add("is-changing");
+        setTimeout(apply, 200);
+      } else {
+        apply();
+      }
+    }
+
+    // Render whichever thumbnail starts active (so a video can be the
+    // default view too, not just something you switch to).
+    var initialThumb = gallery.querySelector(".gallery-thumb.is-active") || thumbs[0];
+    if (initialThumb && initialThumb.getAttribute("data-src")) {
+      renderThumb(initialThumb, false);
+    }
+
     thumbs.forEach(function (thumb) {
       thumb.addEventListener("click", function () {
         if (thumb.classList.contains("is-active")) return;
-
         thumbs.forEach(function (t) { t.classList.remove("is-active"); });
         thumb.classList.add("is-active");
-
-        var src = thumb.getAttribute("data-src");
-        var label = thumb.getAttribute("data-label") || "";
-
-        mainEl.classList.add("is-changing");
-        setTimeout(function () {
-          if (src) {
-            mainEl.innerHTML = '<img src="' + src + '" alt="' + label.replace(/"/g, "&quot;") + '">';
-          } else {
-            mainEl.innerHTML =
-              '<div class="gallery-placeholder">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13 6-2 12"/></svg>' +
-              "<span>" + label + "</span></div>";
-          }
-          mainEl.classList.remove("is-changing");
-        }, 200);
+        renderThumb(thumb, true);
       });
     });
   });

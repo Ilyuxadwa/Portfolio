@@ -108,8 +108,13 @@
             <span>3</span>
           </button>
         </div>
-        <!-- To use real screenshots: set data-src="../assets/projects/project-slug-1.png" (etc.)
-             on each thumb button below, and it'll swap the main image automatically.
+        <!-- Each thumb is a <button class="gallery-thumb" data-src="..."> above.
+             Image:  data-src="../assets/projects/name.png"
+             Video:  data-type="video" data-src="../assets/projects/name.mp4"
+                     optional: data-poster="../assets/projects/name-poster.jpg"
+                     optional: data-autoplay="true"  (muted, looping, no controls —
+                     for a short silent demo clip; omit for a normal player with controls)
+             The button marked is-active is what shows when the page first loads.
              Add or remove <button class="gallery-thumb"> blocks to change the count. -->
       </div>
 

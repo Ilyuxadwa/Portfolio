@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ball Runner - Ilyuxadwa</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="One-line description of the project.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<noscript><style>.page-transition{display:none !important;}</style></noscript>
+</head>
+<body>
+<div class="page-transition" id="pageTransition"></div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="bg-ambience" aria-hidden="true">
+  <div class="orb orb-blue"></div>
+  <div class="orb orb-green"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html#home" class="nav-brand">
+      <span class="nav-brand-bracket">&lt;</span>YN<span class="nav-brand-bracket">/&gt;</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <span class="nav-indicator" id="navIndicator"></span>
+      <a href="../index.html#home" class="nav-link">~/home</a>
+      <a href="../index.html#about" class="nav-link">~/about</a>
+      <a href="../index.html#experience" class="nav-link">~/experience</a>
+      <a href="../index.html#projects" class="nav-link">~/projects</a>
+      <a href="../index.html#skills" class="nav-link">~/skills</a>
+      <a href="../index.html#achievements" class="nav-link">~/achievements</a>
+      <a href="../index.html#contact" class="nav-link">~/contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== PROJECT HERO ===================== -->
+  <section class="project-hero">
+    <div class="section-inner">
+      <a href="../index.html#projects" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Back to projects
+      </a>
+
+      <div class="project-hero-top">
+        <h1>Ball Runner</h1>
+        <span class="status status-discontinued">discontinued</span>
+      </div>
+
+      <p class="project-hero-tagline">My first complete game project — a simple 3D platformer inspired by classic ball games.</p>
+
+      <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started April, 2023</p>
+
+      <div class="tech-stack">
+        <span class="tech-tag">Unity</span>
+        <span class="tech-tag">C#</span>
+        <span class="tech-tag">3D Modeling</span>
+        <span class="tech-tag">UI Design</span>
+        <span class="tech-tag">Game Design</span>
+        <span class="tech-tag">Google Mobile Ads (AdMob)</span>
+        <span class="tech-tag">Google Play Console</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECT CONTENT ===================== -->
+  <section class="section project-content" style="padding-top: 0;">
+    <div class="section-inner narrow">
+
+      <div class="project-gallery">
+        <div class="gallery-main">
+          <div class="gallery-placeholder">
+            <img viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" src="../assets/projects/br_0.png" alt="Ball Runner">
+          </div>
+        </div>
+        <div class="gallery-thumbs">
+          <button class="gallery-thumb is-active" type="button" data-label="Ball Runner" data-src="../assets/projects/br_0.png">
+            <img src="../assets/projects/br_0.png" alt="1">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Control" data-src="../assets/projects/br_1.png">
+            <img src="../assets/projects/br_1.png" alt="2">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Complete" data-src="../assets/projects/br_2.png">
+            <img src="../assets/projects/br_2.png" alt="3">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Lifes" data-src="../assets/projects/br_3.png">
+            <img src="../assets/projects/br_3.png" alt="4">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Do not Give Up" data-src="../assets/projects/br_4.png">
+            <img src="../assets/projects/br_4.png" alt="5">
+          </button>
+        </div>
+      </div>
+
+      <h2>Overview</h2>
+      <p>Ball Runner is a simple 3D platformer and my first complete game development project. The goal is straightforward: control a ball, navigate through platforms and obstacles, and reach the end of each level.
+        <br><br>The game was inspired by games such as Red Ball, but reimagined in a 3D environment without enemies, focusing instead on movement, level design and platforming. It was developed in Unity and eventually published on Google Play, giving me my first experience with taking a game from an initial idea to a publicly released product.
+      </p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>3D Platforming</li>
+        <li>Level-Based Gameplay</li>
+        <li>Mobile Controls</li>
+        <li>Custom Game Assets</li>
+        <li>Google Play Release</li>
+      </ul>
+
+      <h2>Challenges &amp; What I Learned</h2>
+      <p>Ball Runner was my first experience with taking a game beyond the prototype stage. I learned the fundamentals of Unity game development, including physics-based movement, level design, mobile controls and game optimization. I also gained experience with creating visual assets, testing the game on real devices and preparing a project for Google Play. Most importantly, the project taught me how to turn an idea into a complete, playable product and go through the entire development and publishing process.</p>
+
+
+      <h2>Roadmap</h2>
+      <ul class="roadmap-list">
+        <li class="roadmap-item is-done">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>Core feature set</h4>
+            <p>Currently game is finished.</p>
+          </div>
+        </li>
+        <li class="roadmap-item is-active">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>What's being built next</h4>
+            <p>Game is discontinued.</p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ===================== PROJECT NAV ===================== -->
+  <div class="project-nav-footer">
+    <a href="ahk_scripts.html" class="project-nav-link prev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Previous
+    </a>
+    <a href="../index.html#projects" class="back-link" style="margin-bottom:0;">All projects</a>
+    <a href="handpilot.html" class="project-nav-link next">
+      Next
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    Built with HTML, CSS &amp; JS — hosted on GitHub Pages.<br>
+    Distributed under the <a href="../LICENSE" class="footer-link">MIT License</a>.
+    By <a href="https://github.com/Ilyuxadwa" class="footer-link" target="_blank" rel="noopener">@Ilyuxadwa</a>.
+  </p>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

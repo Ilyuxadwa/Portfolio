@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCPublisher - Ilyuxadwa</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="description" content="One-line description of the project.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<noscript><style>.page-transition{display:none !important;}</style></noscript>
+</head>
+<body>
+<div class="page-transition" id="pageTransition"></div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="bg-ambience" aria-hidden="true">
+  <div class="orb orb-blue"></div>
+  <div class="orb orb-green"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html#home" class="nav-brand">
+      <span class="nav-brand-bracket">&lt;</span>IL<span class="nav-brand-bracket">/&gt;</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <span class="nav-indicator" id="navIndicator"></span>
+      <a href="../index.html#home" class="nav-link">~/home</a>
+      <a href="../index.html#about" class="nav-link">~/about</a>
+      <a href="../index.html#experience" class="nav-link">~/experience</a>
+      <a href="../index.html#projects" class="nav-link">~/projects</a>
+      <a href="../index.html#skills" class="nav-link">~/skills</a>
+      <a href="../index.html#achievements" class="nav-link">~/achievements</a>
+      <a href="../index.html#contact" class="nav-link">~/contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== PROJECT HERO ===================== -->
+  <section class="project-hero">
+    <div class="section-inner">
+      <a href="../index.html#projects" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Back to projects
+      </a>
+
+      <div class="project-hero-top">
+        <h1>MCPublisher</h1>
+        <span class="status status-completed">completed</span>
+      </div>
+
+      <p class="project-hero-tagline">A desktop tool that automates Minecraft mod publishing to CurseForge and Modrinth, from version detection to release uploads and changelog generation.</p>
+
+      <p class="project-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Started March, 2026</p>
+
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Flet</span>
+        <span class="tech-tag">UnifiedUI</span>
+        <span class="tech-tag">Modrinth API</span>
+        <span class="tech-tag">CurseForge API</span>
+      </div>
+
+      <div class="project-hero-actions">
+        <a href="https://github.com/Ilyuxadwa/MCPublisher" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.05-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.81 1.17 3.05 0 4.37-2.68 5.34-5.22 5.62.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A11.26 11.26 0 0 0 23.25 11.75C23.25 5.48 18.27.5 12 .5Z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECT CONTENT ===================== -->
+  <section class="section project-content" style="padding-top: 0;">
+    <div class="section-inner narrow">
+
+      <div class="project-gallery">
+        <div class="gallery-main">
+          <div class="gallery-placeholder">
+            <img viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" src="../assets/projects/mcp_0.jpg" alt="UnifiedUI">
+          </div>
+        </div>
+        <div class="gallery-thumbs">
+          <button class="gallery-thumb is-active" type="button" data-label="UnifiedUI" data-src="../assets/projects/mcp_0.jpg">
+            <img src="../assets/projects/mcp_0.jpg" alt="1">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Build cross-platform applications" data-src="../assets/projects/mcp_1.jpg">
+            <img src="../assets/projects/mcp_1.jpg" alt="2">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="Set of modern themes" data-src="../assets/projects/mcp_2.jpg">
+            <img src="../assets/projects/mcp_2.jpg" alt="3">
+          </button>
+          <button class="gallery-thumb" type="button" data-label="And a lot of useful features" data-src="../assets/projects/mcp_3.jpg">
+            <img src="../assets/projects/mcp_3.jpg" alt="4">
+          </button>
+        </div>
+      </div>
+
+      <h2>Overview</h2>
+      <p>MCPublisher is a desktop application designed to simplify and automate the Minecraft mod publishing workflow. Mods can be placed into a folder and automatically analyzed to detect their Minecraft version, mod ID, loader and mod version based on a configurable filename format.
+        <br><br>Once a mod is registered, MCPublisher can publish it to CurseForge and Modrinth simultaneously, with support for uploading multiple mods and versions in a single operation. It also manages release information and can generate properly formatted Markdown changelogs from a simple title, version and list of changes, turning a repetitive publishing process into a single workflow.
+      </p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Automatic Mod Detection</li>
+        <li>Multi-Platform Publishing</li>
+        <li>Batch Uploading</li>
+        <li>Changelog Generation</li>
+        <li>Repeatable Workflow</li>
+      </ul>
+
+      <h2>Challenges &amp; What I Learned</h2>
+      <p>MCPublisher taught me how to design software around automation rather than individual actions. The main challenge was creating a reliable workflow that could interpret mod filenames, manage different projects and versions, communicate with multiple external APIs and handle batch operations without requiring constant user interaction. Building the application also gave me practical experience with API integration, configuration management, error handling and transforming structured data into user-friendly output such as Markdown changelogs. Most importantly, I learned how much repetitive work can be eliminated by turning a manual workflow into a well-designed tool.</p>
+
+
+      <h2>Roadmap</h2>
+      <ul class="roadmap-list">
+        <li class="roadmap-item is-done">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>Core feature set</h4>
+            <p>Full process of uploading mods to CurseForge and Modrinth.</p>
+          </div>
+        </li>
+        <li class="roadmap-item is-active">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>What's being built next</h4>
+            <p>Nothing in work yet.</p>
+          </div>
+        </li>
+        <li class="roadmap-item is-planned">
+          <span class="roadmap-status"></span>
+          <div>
+            <h4>Future idea</h4>
+            <p>Add possibility to read mod metadata directly from the file.</p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ===================== PROJECT NAV ===================== -->
+  <div class="project-nav-footer">
+    <a href="unified_ui.html" class="project-nav-link prev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Previous
+    </a>
+    <a href="../index.html#projects" class="back-link" style="margin-bottom:0;">All projects</a>
+    <a href="modding.html" class="project-nav-link next">
+      Next
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    Built with HTML, CSS &amp; JS — hosted on GitHub Pages.<br>
+    Distributed under the <a href="../LICENSE" class="footer-link">MIT License</a>.
+    By <a href="https://github.com/Ilyuxadwa" class="footer-link" target="_blank" rel="noopener">@Ilyuxadwa</a>.
+  </p>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
